@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
+  <!-- GLightbox Museum Gallery Lightbox CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
+
   <style>
     /* =========================================================
        DESIGN TOKENS — SUNLIT PASTEL BLUE, CREAM, GOLD & CORAL
@@ -69,6 +72,28 @@
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    html.lenis {
+      scroll-behavior: auto;
+    }
+
+    .has-gsap .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .has-gsap .hero-pill,
+    .has-gsap .hero-title-wrap,
+    .has-gsap .hero-subtitle,
+    .has-gsap .hero-actions,
+    .has-gsap .hero-music-cue {
+      animation: none;
     }
 
     body {
@@ -148,6 +173,50 @@
         linear-gradient(180deg, rgba(254, 240, 214, 0.52) 0%, rgba(253, 232, 212, 0.36) 100%);
     }
 
+    /* tsParticles Ethereal Dandelion & Golden Stardust Layer */
+    #tsparticles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Whisper-Soft Desktop Champagne Cursor Halo */
+    .cursor-halo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(199, 163, 107, 0.55);
+      background: radial-gradient(circle, rgba(223, 130, 113, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 260;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: width 0.28s var(--ease-out), height 0.28s var(--ease-out), border-color 0.28s ease, background 0.28s ease, opacity 0.35s ease;
+      display: none;
+    }
+
+    @media (pointer: fine) {
+      .cursor-halo.is-ready {
+        display: block;
+        opacity: 1;
+      }
+      .cursor-halo.is-hovering {
+        width: 48px;
+        height: 48px;
+        border-color: rgba(223, 130, 113, 0.72);
+        background: radial-gradient(circle, rgba(223, 130, 113, 0.14) 0%, transparent 72%);
+      }
+    }
+
     body.golden-hour .golden-veil {
       opacity: 1;
     }
@@ -196,6 +265,124 @@
       0% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(28px, -24px) scale(1.06); }
       100% { transform: translate(-22px, 30px) scale(0.96); }
+    }
+
+    /* =========================================================
+       LUXURY 1-TAP WELCOME CURTAIN (GUARANTEES MOBILE AUDIO)
+       ========================================================= */
+    .welcome-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(203, 227, 248, 0.62), transparent 50%),
+        radial-gradient(circle at 18% 82%, rgba(246, 213, 205, 0.62), transparent 52%),
+        linear-gradient(160deg, #FCF9F4 0%, #F7EFE5 100%);
+      transition: opacity 0.85s var(--ease-out), visibility 0.85s ease;
+    }
+
+    .welcome-curtain.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 46px 34px 38px;
+      border-radius: 32px;
+      text-align: center;
+      background: rgba(255, 253, 249, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 32px 84px rgba(31, 37, 48, 0.1), 0 0 0 1px rgba(199, 163, 107, 0.24);
+    }
+
+    .welcome-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 23px;
+      border: 1px solid rgba(199, 163, 107, 0.22);
+      pointer-events: none;
+    }
+
+    .welcome-star {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF, #FDF2EE);
+      border: 1px solid rgba(199, 163, 107, 0.36);
+      color: var(--coral);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(223, 130, 113, 0.14);
+    }
+
+    .welcome-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 10px;
+    }
+
+    .welcome-name {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 11vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.02;
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, #1F2530 16%, #546A84 54%, #B85646 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-note {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.68;
+      max-width: 320px;
+      margin: 0 auto 28px;
+    }
+
+    .welcome-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .welcome-actions .btn-coral {
+      width: 100%;
+      max-width: 268px;
+      padding: 15px 28px;
+    }
+
+    .welcome-silent {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      transition: color 0.25s ease;
+    }
+
+    .welcome-silent:hover {
+      color: var(--ink);
     }
 
     /* =========================================================
@@ -507,6 +694,63 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+    }
+
+    .hero-title .line {
+      overflow: hidden;
+      padding: 0.04em 0.02em 0.1em;
+    }
+
+    .hero-title .char {
+      display: inline-block;
+      background: linear-gradient(125deg, #1F2530 14%, #546A84 52%, #B85646 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-typed-line {
+      min-height: 34px;
+      margin: -6px auto 18px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.22rem, 2.8vw, 1.56rem);
+      color: var(--coral-deep);
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .typed-cursor {
+      color: var(--gold);
+      font-weight: 300;
+      margin-left: 2px;
+    }
+
+    /* Clean GLightbox Editorial Styling */
+    .glightbox-clean .gslide-description {
+      background: rgba(255, 253, 249, 0.94);
+      border-radius: 0 0 14px 14px;
+    }
+
+    .glightbox-clean .gslide-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .glightbox-clean .gslide-desc {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* Keep Vanilla-Tilt Glare Rounded Inside Cards */
+    .js-tilt-glare {
+      border-radius: inherit;
     }
 
     .hero-title-sparkle {
@@ -1583,7 +1827,13 @@
       border: 1px solid rgba(199, 163, 107, 0.36);
       box-shadow: 0 28px 72px rgba(31, 37, 48, 0.11), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
       position: relative;
-      transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: box-shadow 0.5s ease;
+    }
+
+    body.golden-hour .art-frame-shell {
+      box-shadow: 0 32px 86px rgba(199, 163, 107, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.95) inset;
     }
 
     .art-frame-shell::after {
@@ -2420,18 +2670,40 @@
     }
   </style>
 </head>
-<body>
+<body class="curtain-locked">
+
+  <!-- Luxury 1-Tap Welcome Curtain (guarantees instant Golden Brown soundtrack on mobile & desktop) -->
+  <div class="welcome-curtain" id="welcomeCurtain" role="dialog" aria-modal="true" aria-label="Dobrodošlica za Analisu">
+    <div class="welcome-card">
+      <div class="welcome-star" aria-hidden="true">✦</div>
+      <div class="welcome-kicker">Mali znak pažnje · Valentino</div>
+      <div class="welcome-name">Analisa</div>
+      <p class="welcome-note">
+        Stavi zvuk za puni ugođaj — čeka te <em>Golden Brown</em>, par toplih misli i jedna kratka priča.
+      </p>
+      <div class="welcome-actions">
+        <button type="button" class="btn btn-coral" id="enterWithMusicBtn">
+          ♪ Otvori priču ✦
+        </button>
+        <button type="button" class="welcome-silent" id="enterSilentBtn">
+          ili nastavi bez glazbe
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Soft Ambient Atmospheric Orbs & Golden Hour Sunset Veil -->
+  <!-- Soft Ambient Atmospheric Orbs, Golden Hour Veil & Ethereal tsParticles Stardust -->
   <div class="ambient-canvas" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
   <div class="golden-veil" aria-hidden="true"></div>
+  <div id="tsparticles" aria-hidden="true"></div>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
 
   <!-- Background Soundtrack: Golden Brown (MP3 — works across iPhone, Android & desktop) -->
   <audio id="bgMusic" src="The%20Stranglers%20-%20Golden%20Brown%20(Official%20Lyric%20Video)%20(1).mp3" loop preload="auto"></audio>
@@ -2511,10 +2783,14 @@
         </div>
 
         <div class="hero-title-wrap">
-          <h1 class="hero-title">Analisa</h1>
+          <h1 class="hero-title" id="heroTitle">Analisa</h1>
           <svg class="hero-title-sparkle" viewBox="0 0 28 28" fill="none" aria-hidden="true">
             <path d="M14 1 L16.9 11.1 L27 14 L16.9 16.9 L14 27 L11.1 16.9 L1 14 L11.1 11.1 Z" fill="currentColor" />
           </svg>
+        </div>
+
+        <div class="hero-typed-line" aria-live="off">
+          <span id="heroTyped">Dobra energija koja osvaja na prvu.</span>
         </div>
 
         <p class="hero-subtitle">
@@ -3022,16 +3298,27 @@
           </p>
         </div>
 
-        <figure class="art-frame-shell reveal delay-1">
-          <button type="button" class="art-image-btn" id="artZoomBtn" aria-label="Pogledaj ilustraciju u punoj veličini">
+        <figure class="art-frame-shell reveal delay-1" id="artFrameShell">
+          <a
+            href="./Gemini_Generated_Image_eley0peley0peley.jpeg"
+            class="art-image-btn glightbox"
+            id="artZoomBtn"
+            data-gallery="analisa-art"
+            data-title="Analisa &amp; Valentino"
+            data-description="Trenutak mira pod vedrim nebom — ✦"
+            aria-label="Pogledaj ilustraciju u punoj veličini"
+          >
             <img
-              src="Gemini_Generated_Image_eley0peley0peley.jpeg"
+              id="mainArtworkImg"
+              src="./Gemini_Generated_Image_eley0peley0peley.jpeg"
               alt="Ilustracija Analise i Valentina na cvjetnoj livadi pod vedrim nebom"
-              loading="lazy"
+              width="1728"
+              height="2304"
               decoding="async"
+              fetchpriority="high"
             />
             <span class="art-zoom-badge">⤢ Uvećaj</span>
-          </button>
+          </a>
           <figcaption class="art-plaque">
             <div class="art-plaque-title">Analisa &amp; Valentino</div>
             <div class="art-plaque-sub">Trenutak mira · ✦</div>
@@ -3127,7 +3414,7 @@
   <div class="art-lightbox" id="artLightbox" role="dialog" aria-modal="true" aria-label="Prikaz slike u punoj veličini" aria-hidden="true">
     <button type="button" class="art-lightbox-close" id="artLightboxClose" aria-label="Zatvori prikaz">✕</button>
     <img
-      src="Gemini_Generated_Image_eley0peley0peley.jpeg"
+      src="./Gemini_Generated_Image_eley0peley0peley.jpeg"
       alt="Ilustracija Analise i Valentina u punoj veličini"
       class="art-lightbox-img"
     />
@@ -3195,12 +3482,71 @@
     </div>
   </footer>
 
+  <!-- Curated Lightweight Motion & Polish Libraries (CDN with 100% graceful offline fallback) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+
   <!-- =========================================================
-       INTERACTIVITY & SMOOTH ANIMATIONS (VANILLA JS)
+       INTERACTIVITY & CINEMATIC MOTION (GSAP + LENIS + CONFETTI)
        ========================================================= -->
   <script>
     (function () {
       'use strict';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+      let lenisInstance = null;
+
+      if (hasGSAP && !reducedMotion) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        document.documentElement.classList.add('has-gsap');
+      }
+
+      /* -------------------------------------------------------
+         0. LENIS LUXURY SMOOTH SCROLL (DESKTOP) + ANCHOR GLIDE
+         ------------------------------------------------------- */
+      if (typeof window.Lenis !== 'undefined' && !reducedMotion) {
+        lenisInstance = new window.Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          touchMultiplier: 1.2
+        });
+
+        if (hasGSAP) {
+          lenisInstance.on('scroll', window.ScrollTrigger.update);
+          window.gsap.ticker.add((time) => {
+            lenisInstance.raf(time * 1000);
+          });
+          window.gsap.ticker.lagSmoothing(0);
+        } else {
+          function rafLoop(time) {
+            lenisInstance.raf(time);
+            requestAnimationFrame(rafLoop);
+          }
+          requestAnimationFrame(rafLoop);
+        }
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          if (lenisInstance) {
+            e.preventDefault();
+            lenisInstance.scrollTo(target, { offset: href === '#vrh' ? 0 : -86, duration: 1.15 });
+          }
+        });
+      });
 
       /* -------------------------------------------------------
          1. SCROLL PROGRESS & HEADER GLASS EFFECT
@@ -3261,10 +3607,80 @@
       });
 
       /* -------------------------------------------------------
-         3. SCROLL REVEAL (INTERSECTION OBSERVER)
+         3. SCROLL REVEAL (GSAP SCROLLTRIGGER + NATIVE FALLBACK)
          ------------------------------------------------------- */
       const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
+      if (hasGSAP && !reducedMotion) {
+        const gsap = window.gsap;
+
+        // Staggered editorial card groups
+        gsap.utils.toArray('.section-header.reveal, .etymology-banner.reveal, .sketch-vignette.reveal, .boost-panel.reveal, .map-card.reveal, .art-frame-shell.reveal, .envelope-stage.reveal, footer .reveal').forEach((el) => {
+          gsap.from(el, {
+            y: 34,
+            opacity: 0,
+            duration: 0.95,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true
+            }
+          });
+        });
+
+        ['.traits-grid', '.vibe-grid', '.connection-cards'].forEach((gridSel) => {
+          const grid = document.querySelector(gridSel);
+          if (!grid) return;
+          const cards = grid.querySelectorAll('.reveal');
+          gsap.from(cards, {
+            y: 36,
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.13,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: grid,
+              start: 'top 85%',
+              once: true
+            }
+          });
+        });
+
+        // Subtle sunlit parallax on Hero waves & framed artwork
+        const heroWaves = document.querySelector('.hero-waves');
+        if (heroWaves) {
+          gsap.to(heroWaves, {
+            y: -26,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.1
+            }
+          });
+        }
+
+        const artImg = document.getElementById('mainArtworkImg');
+        if (artImg) {
+          gsap.fromTo(
+            artImg,
+            { scale: 1.05 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#artFrameShell',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2
+              }
+            }
+          );
+        }
+      } else if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -3282,8 +3698,10 @@
       }
 
       /* -------------------------------------------------------
-         4. CARD SPOTLIGHT HOVER TRACKING
+         4. CARD SPOTLIGHT, VANILLA-TILT 3D GLARE & CURSOR HALO
          ------------------------------------------------------- */
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
       document.querySelectorAll('.trait-card').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const rect = card.getBoundingClientRect();
@@ -3292,18 +3710,132 @@
         });
       });
 
-      /* -------------------------------------------------------
-         5. SUBTLE SPARKLE BURST HELPER
-         ------------------------------------------------------- */
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Vanilla-Tilt: tactile 3D glass tilt + champagne glare on desktop pointers
+      if (typeof window.VanillaTilt !== 'undefined' && isFinePointer && !reducedMotion) {
+        window.VanillaTilt.init(
+          document.querySelectorAll('.trait-card, .vibe-card, .connection-mini'),
+          {
+            max: 5,
+            speed: 650,
+            glare: true,
+            'max-glare': 0.16,
+            perspective: 1100,
+            scale: 1.012
+          }
+        );
 
+        const artFrameShell = document.getElementById('artFrameShell');
+        if (artFrameShell) {
+          window.VanillaTilt.init(artFrameShell, {
+            max: 4.5,
+            speed: 750,
+            glare: true,
+            'max-glare': 0.14,
+            perspective: 1200,
+            scale: 1.01
+          });
+        }
+      }
+
+      // Subtle champagne-gold cursor halo (desktop only, powered by GSAP quickTo)
+      const cursorHalo = document.getElementById('cursorHalo');
+      if (hasGSAP && cursorHalo && isFinePointer && !reducedMotion) {
+        const xTo = window.gsap.quickTo(cursorHalo, 'left', { duration: 0.34, ease: 'power3.out' });
+        const yTo = window.gsap.quickTo(cursorHalo, 'top', { duration: 0.34, ease: 'power3.out' });
+
+        window.addEventListener('pointermove', (e) => {
+          cursorHalo.classList.add('is-ready');
+          xTo(e.clientX);
+          yTo(e.clientY);
+        }, { passive: true });
+
+        document.addEventListener('pointerover', (e) => {
+          const interactive = e.target && e.target.closest && e.target.closest('a, button, .art-image-btn, .envelope-trigger, .footer-seal');
+          cursorHalo.classList.toggle('is-hovering', Boolean(interactive));
+        });
+      }
+
+      /* -------------------------------------------------------
+         4B. TSPARTICLES — FLOATING DANDELION & GOLDEN STARDUST
+         ------------------------------------------------------- */
+      if (window.tsParticles && !reducedMotion) {
+        (async () => {
+          try {
+            if (typeof window.loadSlim === 'function') {
+              await window.loadSlim(window.tsParticles);
+            }
+            const isMobileView = window.innerWidth < 720;
+            await window.tsParticles.load('tsparticles', {
+              fpsLimit: 60,
+              detectRetina: true,
+              particles: {
+                number: { value: isMobileView ? 16 : 30, density: { enable: true, area: 950 } },
+                color: { value: ['#C7A36B', '#DF8271', '#8FB8DC', '#FFFFFF'] },
+                shape: { type: 'circle' },
+                opacity: {
+                  value: { min: 0.18, max: 0.52 },
+                  animation: { enable: true, speed: 0.55, minimumValue: 0.14, sync: false }
+                },
+                size: {
+                  value: { min: 1.6, max: 4.2 },
+                  animation: { enable: true, speed: 1.2, minimumValue: 1.2, sync: false }
+                },
+                move: {
+                  enable: true,
+                  speed: 0.48,
+                  direction: 'top-right',
+                  random: true,
+                  straight: false,
+                  outModes: { default: 'out' }
+                }
+              },
+              interactivity: {
+                detectsOn: 'window',
+                events: {
+                  onHover: { enable: isFinePointer, mode: 'bubble' },
+                  resize: true
+                },
+                modes: {
+                  bubble: { distance: 120, size: 5.5, duration: 1.8, opacity: 0.78 }
+                }
+              }
+            });
+            const staticMotes = document.querySelector('.hero-motes');
+            if (staticMotes) staticMotes.style.display = 'none';
+          } catch (err) {
+            // Static CSS motes remain smoothly active if canvas particles fail
+          }
+        })();
+      }
+
+      /* -------------------------------------------------------
+         5. VELVET GOLD/CORAL PETAL BURST (CONFETTI + FALLBACK)
+         ------------------------------------------------------- */
       function emitSparkles(originEl, symbols = ['✦', '♡', '✧', '·']) {
-        if (reducedMotion) return;
+        if (reducedMotion || !originEl) return;
         const rect = originEl.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const colors = ['#DF8271', '#C7A36B', '#7AA6CE', '#E59A8B'];
 
+        if (typeof window.confetti === 'function') {
+          window.confetti({
+            particleCount: 22,
+            spread: 58,
+            startVelocity: 24,
+            gravity: 0.62,
+            scalar: 0.72,
+            ticks: 115,
+            zIndex: 280,
+            colors: ['#C7A36B', '#E9D3AA', '#DF8271', '#F5C4B9', '#9EC4E6'],
+            origin: {
+              x: Math.max(0.05, Math.min(0.95, cx / window.innerWidth)),
+              y: Math.max(0.05, Math.min(0.95, cy / window.innerHeight))
+            }
+          });
+          return;
+        }
+
+        const colors = ['#DF8271', '#C7A36B', '#7AA6CE', '#E59A8B'];
         for (let i = 0; i < 12; i++) {
           const span = document.createElement('span');
           span.className = 'sparkle-particle';
@@ -3528,6 +4060,7 @@
               heartPinInner.classList.remove('bloom');
               void heartPinInner.getBoundingClientRect();
               heartPinInner.classList.add('bloom');
+              emitSparkles(heartPinInner, ['♡', '✦', '✧']);
             }
             sparkAnimating = false;
           }
@@ -3690,8 +4223,113 @@
         }
       });
 
-      // Attempt automatic playback on load; if blocked by browser policy, start cleanly on first click/tap
-      startMusic(null, true);
+      /* -------------------------------------------------------
+         9B. WELCOME CURTAIN & CHOREOGRAPHED HERO ENTRANCE
+         ------------------------------------------------------- */
+      const welcomeCurtain = document.getElementById('welcomeCurtain');
+      const enterWithMusicBtn = document.getElementById('enterWithMusicBtn');
+      const enterSilentBtn = document.getElementById('enterSilentBtn');
+      let curtainDismissed = false;
+
+      document.body.style.overflow = 'hidden';
+      if (lenisInstance) lenisInstance.stop();
+
+      let typedHeroInstance = null;
+
+      function startHeroTyped() {
+        const typedEl = document.getElementById('heroTyped');
+        if (!typedEl || typedHeroInstance || typeof window.Typed === 'undefined' || reducedMotion) return;
+        typedEl.textContent = '';
+        typedHeroInstance = new window.Typed('#heroTyped', {
+          strings: [
+            'Dobra energija koja osvaja na prvu.',
+            'Ruke koje stvaraju umjetnost.',
+            'Kadrovi koji uljepšaju svaki dan.',
+            'Od Kosova, preko Pirovca i Zadra — do mog srca.'
+          ],
+          typeSpeed: 44,
+          backSpeed: 22,
+          backDelay: 2500,
+          startDelay: 420,
+          loop: true,
+          smartBackspace: false,
+          cursorChar: '│'
+        });
+      }
+
+      function playHeroChoreography() {
+        startHeroTyped();
+        if (!hasGSAP || reducedMotion) return;
+        const gsap = window.gsap;
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        tl.from('.hero-constellation', { y: 18, opacity: 0, duration: 0.8 })
+          .from('.hero-pill', { y: 16, opacity: 0, duration: 0.7 }, '-=0.55');
+
+        // SplitType editorial letter-by-letter reveal on "Analisa"
+        const heroTitleEl = document.getElementById('heroTitle');
+        if (heroTitleEl && typeof window.SplitType === 'function') {
+          const split = new window.SplitType(heroTitleEl, { types: 'lines,chars' });
+          tl.from(split.chars, {
+            yPercent: 115,
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.06,
+            ease: 'power4.out'
+          }, '-=0.45')
+            .from('.hero-title-sparkle', { scale: 0, rotation: -60, opacity: 0, duration: 0.65, ease: 'back.out(1.8)' }, '-=0.4');
+        } else {
+          tl.from('.hero-title-wrap', { y: 24, opacity: 0, scale: 0.96, duration: 0.95 }, '-=0.5');
+        }
+
+        tl.from('.hero-typed-line', { y: 14, opacity: 0, duration: 0.65 }, '-=0.45')
+          .from('.hero-subtitle', { y: 18, opacity: 0, duration: 0.8 }, '-=0.5')
+          .from('.hero-actions, .hero-music-cue', { y: 16, opacity: 0, stagger: 0.1, duration: 0.7 }, '-=0.55');
+      }
+
+      function dismissWelcomeCurtain(withMusic) {
+        if (curtainDismissed) return;
+        curtainDismissed = true;
+
+        if (withMusic) {
+          userPaused = false;
+          startMusic(enterWithMusicBtn, false);
+        } else {
+          userPaused = true;
+          disarmAutoplayFallback();
+        }
+
+        document.body.classList.remove('curtain-locked');
+        document.body.style.overflow = '';
+        if (lenisInstance) lenisInstance.start();
+
+        if (hasGSAP && !reducedMotion) {
+          window.gsap.to(welcomeCurtain, {
+            opacity: 0,
+            scale: 1.03,
+            duration: 0.75,
+            ease: 'power2.inOut',
+            onComplete: () => {
+              welcomeCurtain.classList.add('is-dismissed');
+              welcomeCurtain.style.display = 'none';
+              window.ScrollTrigger.refresh();
+            }
+          });
+        } else {
+          welcomeCurtain.classList.add('is-dismissed');
+        }
+
+        playHeroChoreography();
+      }
+
+      enterWithMusicBtn.addEventListener('click', () => dismissWelcomeCurtain(true));
+      enterSilentBtn.addEventListener('click', () => dismissWelcomeCurtain(false));
+
+      if (hasGSAP && !reducedMotion) {
+        window.addEventListener('load', () => {
+          window.ScrollTrigger.refresh();
+        });
+      }
 
       /* -------------------------------------------------------
          10. PENCIL-SKETCH SVG LINE DRAWING ANIMATION
@@ -3772,34 +4410,55 @@
       });
 
       /* -------------------------------------------------------
-         12. ARTWORK FULL-SCREEN LIGHTBOX
+         12. ARTWORK MUSEUM LIGHTBOX (GLIGHTBOX + NATIVE FALLBACK)
          ------------------------------------------------------- */
       const artZoomBtn = document.getElementById('artZoomBtn');
       const artLightbox = document.getElementById('artLightbox');
       const artLightboxClose = document.getElementById('artLightboxClose');
 
-      function openLightbox() {
-        artLightbox.classList.add('open');
-        artLightbox.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
+      if (typeof window.GLightbox === 'function') {
+        const glightbox = window.GLightbox({
+          selector: '.glightbox',
+          touchNavigation: true,
+          zoomable: true,
+          draggable: true,
+          openEffect: 'zoom',
+          closeEffect: 'fade'
+        });
 
-      function closeLightbox() {
-        artLightbox.classList.remove('open');
-        artLightbox.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      artZoomBtn.addEventListener('click', openLightbox);
-      artLightboxClose.addEventListener('click', closeLightbox);
-      artLightbox.addEventListener('click', (e) => {
-        if (e.target === artLightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && artLightbox.classList.contains('open')) {
-          closeLightbox();
+        glightbox.on('open', () => {
+          if (lenisInstance) lenisInstance.stop();
+        });
+        glightbox.on('close', () => {
+          if (lenisInstance) lenisInstance.start();
+        });
+      } else {
+        function openLightbox(e) {
+          if (e) e.preventDefault();
+          artLightbox.classList.add('open');
+          artLightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          if (lenisInstance) lenisInstance.stop();
         }
-      });
+
+        function closeLightbox() {
+          artLightbox.classList.remove('open');
+          artLightbox.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          if (lenisInstance) lenisInstance.start();
+        }
+
+        artZoomBtn.addEventListener('click', openLightbox);
+        artLightboxClose.addEventListener('click', closeLightbox);
+        artLightbox.addEventListener('click', (e) => {
+          if (e.target === artLightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && artLightbox.classList.contains('open')) {
+            closeLightbox();
+          }
+        });
+      }
     })();
   </script>
 </body>
