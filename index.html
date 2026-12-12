@@ -9,7 +9,7 @@
   <!-- Elegant Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- GLightbox Museum Gallery Lightbox CSS (CDN) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" />
@@ -1215,6 +1215,97 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold-text);
+    }
+
+    /* Serene Quranic Verse Card (Surah Al-Inshirah 94:5-6) */
+    .verse-card {
+      position: relative;
+      margin-top: 40px;
+      padding: 44px 36px 40px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(239, 227, 206, 0.52), transparent 58%),
+        linear-gradient(165deg, rgba(255, 254, 251, 0.96) 0%, rgba(250, 245, 236, 0.92) 100%);
+      border: 1px solid rgba(199, 163, 107, 0.32);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .verse-card::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: calc(var(--radius-lg) - 8px);
+      border: 1px solid rgba(199, 163, 107, 0.22);
+      pointer-events: none;
+    }
+
+    .verse-emblem {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 14px;
+      color: var(--gold);
+    }
+
+    .verse-kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 18px;
+    }
+
+    .verse-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      font-size: clamp(1.75rem, 4.4vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--ink);
+      margin: 0 auto 16px;
+      direction: rtl;
+    }
+
+    .verse-sep {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin: 0 12px;
+      vertical-align: middle;
+    }
+
+    .verse-translation {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.38rem, 2.8vw, 1.82rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+      max-width: 620px;
+      margin: 0 auto 16px;
+    }
+
+    .verse-ref {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(199, 163, 107, 0.3);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .verse-dedication {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.72;
     }
 
     /* =========================================================
@@ -2612,7 +2703,8 @@
 
       .etymology-banner,
       .boost-panel,
-      .map-card {
+      .map-card,
+      .verse-card {
         padding: 30px 22px;
         border-radius: 26px;
       }
@@ -2977,6 +3069,26 @@
             <span class="trait-tag">✦ Najljepši detalj</span>
           </article>
         </div>
+
+        <!-- Respectful Quranic Verse Card (Surah Al-Inshirah 94:5-6) -->
+        <aside class="verse-card reveal" aria-label="Kur'anski ajet — Sura El-Inširah 94:5–6">
+          <svg class="verse-emblem" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="22" height="22" stroke="currentColor" stroke-width="1.25" />
+            <rect x="7" y="7" width="22" height="22" transform="rotate(45 18 18)" stroke="currentColor" stroke-width="1.25" />
+            <circle cx="18" cy="18" r="2.6" fill="#DF8271" />
+          </svg>
+          <div class="verse-kicker">Podsjetnik za miran dan</div>
+          <p class="verse-arabic" dir="rtl" lang="ar">
+            فَإِنَّ مَعَ الْعُسْرِ يُسْرًا<span class="verse-sep" aria-hidden="true">✦</span>إِنَّ مَعَ الْعُسْرِ يُسْرًا
+          </p>
+          <p class="verse-translation">
+            „Zaista, s teškoćom dolazi olakšanje — zaista, s teškoćom dolazi olakšanje.“
+          </p>
+          <div class="verse-ref">Kur'an · Sura El-Inširah, 94:5–6</div>
+          <p class="verse-dedication">
+            Mali podsjetnik za svaki dan kad je raspored pun — da te uvijek prate mir, lakoća i sve ono dobro što zaslužuješ.
+          </p>
+        </aside>
       </div>
     </section>
 
@@ -3663,7 +3775,7 @@
         const gsap = window.gsap;
 
         // Staggered editorial card groups
-        gsap.utils.toArray('.section-header.reveal, .etymology-banner.reveal, .sketch-vignette.reveal, .boost-panel.reveal, .map-card.reveal, .art-frame-shell.reveal, .envelope-stage.reveal, footer .reveal').forEach((el) => {
+        gsap.utils.toArray('.section-header.reveal, .etymology-banner.reveal, .verse-card.reveal, .sketch-vignette.reveal, .boost-panel.reveal, .map-card.reveal, .art-frame-shell.reveal, .envelope-stage.reveal, footer .reveal').forEach((el) => {
           gsap.from(el, {
             y: 34,
             opacity: 0,
