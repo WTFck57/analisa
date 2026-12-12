@@ -1568,6 +1568,168 @@
     }
 
     /* =========================================================
+       SECTION 4B — FINE-ART FRAMED ILLUSTRATION & LIGHTBOX
+       ========================================================= */
+    .artwork-section {
+      padding: 96px 0 88px;
+    }
+
+    .art-frame-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 20px 26px;
+      border-radius: 30px;
+      background: linear-gradient(165deg, #FFFFFF 0%, #FAF3E8 100%);
+      border: 1px solid rgba(199, 163, 107, 0.36);
+      box-shadow: 0 28px 72px rgba(31, 37, 48, 0.11), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+      position: relative;
+      transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease;
+    }
+
+    .art-frame-shell::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 22px;
+      border: 1px solid rgba(199, 163, 107, 0.22);
+      pointer-events: none;
+    }
+
+    .art-frame-shell:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 34px 84px rgba(199, 163, 107, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.95) inset;
+    }
+
+    .art-image-btn {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: #EFE9DF;
+      box-shadow: 0 8px 26px rgba(31, 37, 48, 0.1);
+    }
+
+    .art-image-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.7s var(--ease-out);
+    }
+
+    .art-image-btn:hover img {
+      transform: scale(1.022);
+    }
+
+    .art-zoom-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(199, 163, 107, 0.35);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 18px rgba(31, 37, 48, 0.14);
+      transition: transform 0.25s var(--ease-spring), background 0.25s ease;
+    }
+
+    .art-image-btn:hover .art-zoom-badge {
+      transform: scale(1.04);
+      background: #FFFFFF;
+    }
+
+    .art-plaque {
+      text-align: center;
+      padding-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .art-plaque-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .art-plaque-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    /* Full-Screen Artwork Lightbox */
+    .art-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(20, 23, 30, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .art-lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .art-lightbox-img {
+      max-width: min(92vw, 760px);
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+      transform: scale(0.95);
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .art-lightbox.open .art-lightbox-img {
+      transform: scale(1);
+    }
+
+    .art-lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .art-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: scale(1.08);
+    }
+
+    /* =========================================================
        SECTION 5 — MINIMALIST ENVELOPE LETTER FROM VALENTINO
        ========================================================= */
     .letter-section {
@@ -2220,6 +2382,11 @@
         border-radius: 24px;
       }
 
+      .art-frame-shell {
+        padding: 14px 14px 20px;
+        border-radius: 24px;
+      }
+
       .envelope-trigger {
         height: 224px;
       }
@@ -2840,6 +3007,42 @@
     <div class="section-ornament" aria-hidden="true">✦</div>
 
     <!-- =======================================================
+         4B. ILUSTRACIJA — ANALISA & VALENTINO
+         ======================================================= -->
+    <section class="artwork-section" id="slika">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Mala slika za nas
+          </div>
+          <h2>Kao iz <em>jedne lijepe priče</em></h2>
+          <p class="section-lead">
+            Kad uz tebe i najteži oklop postane lagan, a dan miran kao proljetna livada pod vedrim nebom.
+          </p>
+        </div>
+
+        <figure class="art-frame-shell reveal delay-1">
+          <button type="button" class="art-image-btn" id="artZoomBtn" aria-label="Pogledaj ilustraciju u punoj veličini">
+            <img
+              src="Gemini_Generated_Image_eley0peley0peley.jpeg"
+              alt="Ilustracija Analise i Valentina na cvjetnoj livadi pod vedrim nebom"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="art-zoom-badge">⤢ Uvećaj</span>
+          </button>
+          <figcaption class="art-plaque">
+            <div class="art-plaque-title">Analisa &amp; Valentino</div>
+            <div class="art-plaque-sub">Trenutak mira · ✦</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="section-ornament" aria-hidden="true">✦</div>
+
+    <!-- =======================================================
          5. MINIMALISTIČKA KUVERTA — KRATKA PORUKA OD VALENTINA
          ======================================================= -->
     <section class="letter-section" id="pismo">
@@ -2919,6 +3122,16 @@
       </div>
     </section>
   </main>
+
+  <!-- Full-Screen Lightbox for Illustration -->
+  <div class="art-lightbox" id="artLightbox" role="dialog" aria-modal="true" aria-label="Prikaz slike u punoj veličini" aria-hidden="true">
+    <button type="button" class="art-lightbox-close" id="artLightboxClose" aria-label="Zatvori prikaz">✕</button>
+    <img
+      src="Gemini_Generated_Image_eley0peley0peley.jpeg"
+      alt="Ilustracija Analise i Valentina u punoj veličini"
+      class="art-lightbox-img"
+    />
+  </div>
 
   <!-- Floating Glass "Golden Brown" Music Player -->
   <aside class="music-player" id="musicPlayer" aria-label="Glazbeni player">
@@ -3556,6 +3769,36 @@
         envelopeStage.classList.remove('letter-open');
         envelopeTrigger.classList.remove('is-opened');
         envelopeTrigger.setAttribute('aria-expanded', 'false');
+      });
+
+      /* -------------------------------------------------------
+         12. ARTWORK FULL-SCREEN LIGHTBOX
+         ------------------------------------------------------- */
+      const artZoomBtn = document.getElementById('artZoomBtn');
+      const artLightbox = document.getElementById('artLightbox');
+      const artLightboxClose = document.getElementById('artLightboxClose');
+
+      function openLightbox() {
+        artLightbox.classList.add('open');
+        artLightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        artLightbox.classList.remove('open');
+        artLightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      artZoomBtn.addEventListener('click', openLightbox);
+      artLightboxClose.addEventListener('click', closeLightbox);
+      artLightbox.addEventListener('click', (e) => {
+        if (e.target === artLightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && artLightbox.classList.contains('open')) {
+          closeLightbox();
+        }
       });
     })();
   </script>
